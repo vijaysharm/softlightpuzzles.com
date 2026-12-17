@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Daily puzzles: Train Tracks and Loops | Softlight Puzzles</title>
+<meta name="description" content="A new Train Tracks and a new Loops puzzle every day. Free, with a hint and one solution each.">
+<link rel="canonical" href="https://softlightpuzzles.com/daily/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F2B4A'/><path d='M16 4v6M6 21c0-7 5-11 10-11s10 4 10 11z' stroke='%23F7C566' stroke-width='2' fill='%23F7C566'/><circle cx='16' cy='22' r='3' fill='%23FFF8E7'/></svg>">
+<link rel="stylesheet" href="daily.css">
+<script type="module" src="daily.js"></script>
+</head>
+<body>
+<header>
+  <a href="../">Softlight Puzzles</a>
+  <h1>Today’s puzzles</h1>
+</header>
+<main>
+  <nav aria-label="Day">
+    <button id="before" type="button" aria-label="Day before">‹</button>
+    <p id="date"></p>
+    <button id="after" type="button" aria-label="Day after">›</button>
+  </nav>
+  <div class="pick" role="group" aria-label="Puzzle">
+    <button id="pick-tracks" type="button">Train Tracks</button>
+    <button id="pick-loops" type="button">Loops</button>
+  </div>
+  <section class="paper" aria-label="Puzzle">
+    <p id="level"></p>
+    <svg id="grid" tabindex="0" role="application" aria-label="Puzzle"></svg>
+    <p id="say" role="status"></p>
+    <div id="done" hidden><button id="share" type="button">Share</button></div>
+    <div class="tools">
+      <button id="undo" type="button">Undo</button>
+      <button id="hint" type="button">Hint</button>
+      <button id="again" type="button">Start over</button>
+    </div>
+    <div id="hint-text" hidden><p id="hint-line"></p><p class="small">Fill in whatever you can by counting first. These hints will make more sense once you’ve worked through the obvious moves.</p></div>
+  </section>
+  <noscript><p>The puzzles need JavaScript to run.</p></noscript>
+  <h2>How it works here</h2>
+  <p>Drag to draw. Drag back over a line to rub it out. Tap to leave a small cross where nothing goes.</p>
+<div id="help-tracks">
+<details><summary>How to solve</summary>
+<p>Build one railway track from A to B.</p>
+<p>The numbers along the top and side of the grid tell you exactly how many squares in each column and row must contain a piece of track.</p>
+<p>Your track can run straight or turn a corner, but it must never cross itself, branch off or come to a dead end.</p>
+<p>Any pieces of track already drawn in the grid must be part of your finished railway.</p>
+<h4>Follow the numbers</h4>
+<p>Look for rows and columns where every square must contain a piece of track, or where very few squares are needed. These are often the easiest places to begin.</p>
+<h4>Make connections</h4>
+<p>Every piece of track must connect to the next. Think about where it can go, and where it can’t.</p>
+</details>
+<details><summary>When you get stuck</summary>
+<p>Sometimes it’s easier to work out where the track can’t go.</p>
+<h4>Count what you have</h4>
+<p>If a row or column already contains the required number of track pieces, mark its remaining empty squares with a small cross.</p>
+<h4>Count what’s left</h4>
+<p>If a row needs three more pieces and only has three squares left, all three get track. Columns work the same way.</p>
+<h4>Think ahead</h4>
+<p>Before you draw a piece, look at where it leads. Would it create a dead end, leave the grid in the wrong place or form a separate loop?</p>
+<p>Try working from both A and B. You don’t need to build the railway in order.</p>
+<p>I find it helps to stop thinking about how to get from A to B and just work on one row or column at a time. The route starts to reveal itself.</p>
+</details>
+<details><summary>Still stuck</summary>
+<p>When you run out of obvious moves, look for a spot where there are only two possibilities. Lightly pencil in one of them and see where it leads.</p>
+<p>If you break a number, hit a dead end or close a loop too early, that choice was wrong.</p>
+<p>Erase what you pencilled in and cross out that choice. It has to be the other one.</p>
+<p>It’s not a guess if you can show why the first one failed.</p>
+<p>If neither choice leads to a problem, erase your trial markings and look somewhere else. You might just need a little more information before coming back to it.</p>
+</details>
+</div>
+<div id="help-loops" hidden>
+<details><summary>How to solve</summary>
+<p>Join neighbouring dots with straight lines to make one closed loop.</p>
+<p>The numbers tell you exactly how many of the four sides surrounding each numbered square must have a line.</p>
+<p>• A 0 has no lines around it.<br>• A 1 has exactly one line.<br>• A 2 has exactly two lines.<br>• A 3 has exactly three lines.</p>
+<p>A square with no number doesn’t tell you anything.</p>
+<p>Your loop can twist and turn throughout the grid, but it must never cross itself, branch off or form separate smaller loops.</p>
+<h4>Start with the clues</h4>
+<p>Look for squares containing 0. You can immediately rule out all four surrounding sides. Then check the numbers beside them.</p>
+<p>You don’t need to draw the entire loop at once. Build small pieces, then join them up.</p>
+</details>
+<details><summary>When you get stuck</summary>
+<p>Crossing out a side can help as much as drawing a line.</p>
+<h4>Make little crosses</h4>
+<p>Mark any side that can’t contain a line with a small cross. It’s easier to see what’s left.</p>
+<h4>Count the sides</h4>
+<p>If a numbered square already has all the lines it needs, cross out its remaining sides. If it needs two more lines and only two sides are available, you can draw both.</p>
+<h4>Follow the connections</h4>
+<p>Every dot used by the loop must connect exactly two lines. If two lines already meet at a dot, no other lines can join them.</p>
+<p>Be careful not to close the loop too early. One loop has to fit every number.</p>
+<p>When I’m stuck, I tend to look for places where a line can’t go. Sometimes a little cross tells me more than a line does.</p>
+</details>
+<details><summary>Still stuck</summary>
+<p>When you run out of obvious moves, look for a spot where there are only two possibilities. Lightly pencil in one of them and see where it leads.</p>
+<p>If you break a number, hit a dead end or close a loop too early, that choice was wrong.</p>
+<p>Erase what you pencilled in and cross out that choice. It has to be the other one.</p>
+<p>It’s not a guess if you can show why the first one failed.</p>
+<p>If neither choice leads to a problem, erase your trial markings and look somewhere else. You might just need a little more information before coming back to it.</p>
+</details>
+</div>
+
+  <p class="small">Your marks are saved in this browser only. This page has no ads and no tracking.</p>
+</main>
+<footer>© 2026 Softlight Puzzles</footer>
+</body>
+</html>
