@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["R89W5J5L69.ca.vijaysharma.SoftlightPuzzles"],
+        "components": [
+          { "/": "/daily/*", "comment": "A day's puzzles, shared from the app or the website" }
+        ]
+      }
+    ]
+  }
+}

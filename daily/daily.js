@@ -7,7 +7,12 @@ const dayName = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 
 const dateOf = day => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = () => dayName(new Date());
 
-let day, kind = location.hash === '#loops' ? 'loops' : 'tracks', puzzle, state, past = [], cursor = 0, loading = 0;
+// A shared link names a day and maybe a puzzle: ?day=2026-12-18&kind=loops. The website has no sudoku yet.
+const asked = new URLSearchParams(location.search);
+const askedDay = /^\d{4}-\d{2}-\d{2}$/.test(asked.get('day') ?? '') ? asked.get('day') : null;
+const askedKind = asked.get('kind') === 'loops' || location.hash === '#loops' ? 'loops' : 'tracks';
+
+let day, kind = askedKind, puzzle, state, past = [], cursor = 0, loading = 0;
 
 // Saved marks stay in this browser.
 const saved = {
@@ -268,4 +273,4 @@ $('share').addEventListener('click', async () => {
 // A page left open overnight offers the new day.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && day) $('after').disabled = day >= today(); });
 
-open(today(), kind);
+open(askedDay ?? today(), kind);
