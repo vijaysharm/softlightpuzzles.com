@@ -21,9 +21,13 @@
   .book h2 { margin-top: 0; }
   .book h3 { font-size: 1.35rem; line-height: 1.3; margin: 1.25rem 0 0; }
   .book p { margin: .25rem 0 0; }
-  .pack { margin-bottom: 1.5rem; }
-  .pack img { display: block; width: 100%; height: auto; border-radius: .4rem; margin-bottom: 1.25rem; }
-  .pack .play { margin: 1rem 0 .5rem; }
+  .packs { margin-bottom: 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem 1.5rem; margin: 1.5rem 0; }
+  .pack { color: inherit; text-decoration: none; }
+  .pack img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+  .pack h3 { margin-top: .75rem; }
+  .see { display: inline-block; margin-top: .25rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .pack:hover .see { text-decoration-thickness: .15em; }
   .small { font-size: 1rem; }
   .daily { margin-bottom: 3rem; text-align: center; }
   .daily h2 { margin-top: 0; }
@@ -54,12 +58,36 @@
     <p>A new Train Tracks and a new Loops every day, free.</p>
     <p><a class="play" href="daily/">Play</a></p>
   </section>
-  <section class="book pack">
-    <img src="printable-sudoku.jpg" width="1200" height="675" alt="The cover of Gentle &amp; Easy Sudoku, beside its first puzzle page.">
-    <h2>Sudoku to print at home</h2>
-    <p>Gentle &amp; Easy Sudoku: 50 large-print puzzles, with a hint and a solution for each one.</p>
-    <p><a class="play" href="https://softlightpuzzles.gumroad.com/l/dhdshb">See the pack</a></p>
-    <p class="small">US $5, sold on Gumroad. A download for US Letter and A4 paper.</p>
+  <section class="book packs">
+    <h2>Puzzles to print at home</h2>
+    <p>50 large-print puzzles in each pack, with a hint and a solution for every one.</p>
+    <div class="grid">
+      <a class="pack" href="https://softlightpuzzles.gumroad.com/l/dhdshb">
+        <img src="printable-sudoku.jpg" width="800" height="450" alt="">
+        <h3>Gentle &amp; Easy Sudoku</h3>
+        <p>25 gentle and 25 easy puzzles.</p>
+        <span class="see">See the pack</span>
+      </a>
+      <a class="pack" href="https://softlightpuzzles.gumroad.com/l/cubkf">
+        <img src="printable-hard-sudoku.jpg" width="800" height="450" alt="">
+        <h3>Medium &amp; Hard Sudoku</h3>
+        <p>25 medium and 25 hard puzzles.</p>
+        <span class="see">See the pack</span>
+      </a>
+      <a class="pack" href="https://softlightpuzzles.gumroad.com/l/xvbtv">
+        <img src="printable-train-tracks.jpg" width="800" height="450" alt="">
+        <h3>Train Tracks</h3>
+        <p>50 puzzles, from easy to hard.</p>
+        <span class="see">See the pack</span>
+      </a>
+      <a class="pack" href="https://softlightpuzzles.gumroad.com/l/mydnhy">
+        <img src="printable-loops.jpg" width="800" height="450" alt="">
+        <h3>Loops</h3>
+        <p>50 puzzles, from easy to hard.</p>
+        <span class="see">See the pack</span>
+      </a>
+    </div>
+    <p class="small">US $5 each, sold on Gumroad. Downloads for US Letter and A4 paper.</p>
   </section>
   <section class="book">
     <h2>Coming soon</h2>
