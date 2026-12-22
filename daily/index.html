@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Daily puzzles: Train Tracks and Loops | Softlight Puzzles</title>
-<meta name="description" content="A new Train Tracks and a new Loops puzzle every day. Free, with a hint and one solution each.">
+<title>Daily Train Tracks and Loops (Slitherlink) puzzles, free to play or print | Softlight Puzzles</title>
+<meta name="description" content="A new Train Tracks and a new Loops (Slitherlink) puzzle every day. Play online or print it large, free, with a hint and one solution each.">
 <link rel="canonical" href="https://softlightpuzzles.com/daily/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F2B4A'/><path d='M16 4v6M6 21c0-7 5-11 10-11s10 4 10 11z' stroke='%23F7C566' stroke-width='2' fill='%23F7C566'/><circle cx='16' cy='22' r='3' fill='%23FFF8E7'/></svg>">
 <link rel="stylesheet" href="daily.css">
@@ -29,6 +29,7 @@
   </div>
   <section class="paper" aria-label="Puzzle">
     <p id="level"></p>
+    <div id="print-rules"></div>
     <svg id="grid" tabindex="0" role="application" aria-label="Puzzle"></svg>
     <p id="say" role="status"></p>
     <div id="done" hidden><button id="share" type="button">Share</button></div>
@@ -36,12 +37,14 @@
       <button id="undo" type="button">Undo</button>
       <button id="hint" type="button">Hint</button>
       <button id="again" type="button">Start over</button>
+      <button id="print" type="button">Print</button>
     </div>
     <div id="hint-text" hidden><p id="hint-line"></p><p class="small">Fill in whatever you can by counting first. These hints will make more sense once you’ve worked through the obvious moves.</p></div>
   </section>
   <noscript><p>The puzzles need JavaScript to run.</p></noscript>
   <h2>How it works here</h2>
-  <p>Drag to draw. Drag back over a line to rub it out. Tap to leave a small cross where nothing goes.</p>
+  <p>Drag to draw. Drag back over a line to rub it out. Tap to leave a small cross where nothing goes. Print gives you a large, empty puzzle on one page.</p>
+  <p>See a solved example: <a href="../how-to-solve-train-tracks/">Train Tracks</a>, <a href="../how-to-solve-slitherlink/">Loops (Slitherlink)</a>.</p>
 <div id="help-tracks">
 <details><summary>How to solve</summary>
 <p>Build one railway track from A to B.</p>

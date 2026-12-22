@@ -51,3 +51,30 @@ footer { max-width: 40rem; margin: 2rem auto 0; padding: 1rem 1.25rem 3rem; font
 .dot.wrong { fill: var(--wrong); }
 .cursor { fill: none; stroke: #8A5A00; stroke-width: 3; visibility: hidden; }
 #grid:focus-visible .cursor { visibility: visible; }
+
+#print-rules { display: none; }
+
+/* The how-to-solve pages */
+h3 { margin: 1rem 0 0; font-size: 1.1em; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+figure { margin: 0; background: var(--paper); color: var(--night); border-radius: .75rem; padding: 1rem; text-align: center; }
+figure svg { display: block; width: 100%; max-width: 18rem; margin: 0 auto; }
+figure text { text-anchor: middle; dominant-baseline: central; fill: var(--night); font-size: 28px; font-weight: 600; }
+figcaption { font-size: 1rem; }
+.play { display: inline-block; background: var(--lamp); color: var(--night); font-weight: 600; text-decoration: none; padding: .6rem 2rem; border-radius: 2rem; }
+
+/* Paper: one large, empty puzzle */
+@media print {
+  @page { margin: 1.5cm; }
+  body:not(.guide) { background: none; color: #000; font-size: 13pt; line-height: 1.4; }
+  body:not(.guide) :is(nav button, .pick, .tools, #say, #done, #hint-text, h1, main > :not(nav):not(.paper), footer, noscript) { display: none !important; }
+  body:not(.guide) header { padding: 0; }
+  body:not(.guide) header a { color: #000; text-decoration: none; font: 600 20pt "Playfair Display", Georgia, serif; }
+  body:not(.guide) header a::after { content: " · softlightpuzzles.com"; font: 12pt -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body:not(.guide) :is(main, .paper) { max-width: none; padding: 0; background: none; color: #000; }
+  body:not(.guide) #print-rules { display: block; text-align: left; margin: .5rem 0 1rem; }
+  body:not(.guide) #grid { max-width: 16.5cm; }
+  #grid .cursor { display: none; }
+  #grid .met { fill-opacity: 1; }
+  .line { stroke-opacity: .8; }
+}

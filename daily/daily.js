@@ -167,6 +167,7 @@ function buttons(solved = false) {
   $('undo').disabled = !puzzle || !past.length;
   $('again').disabled = !puzzle || !Object.keys(state.links).length && !Object.keys(state.crosses).length;
   $('hint').disabled = !puzzle || solved;
+  $('print').disabled = !puzzle;
   $('done').hidden = !solved;
   if (solved) $('hint-text').hidden = true;
 }
@@ -270,6 +271,15 @@ $('share').addEventListener('click', async () => {
     else { await navigator.clipboard.writeText(`${text} ${url}`); $('share').textContent = 'Copied'; setTimeout(() => { $('share').textContent = 'Share'; }, 2000); }
   } catch { /* the reader closed the share sheet */ }
 });
+// PRINT. Paper always gets the empty puzzle; the marks come back afterwards.
+let set = null;
+addEventListener('beforeprint', () => {
+  if (!puzzle || set) return;
+  set = state; state = { links: {}, crosses: {} }; draw();
+  $('print-rules').replaceChildren(...[...$(`help-${kind}`).querySelectorAll('details:first-child > p')].slice(0, kind === 'tracks' ? 4 : 2).map(p => p.cloneNode(true)));
+});
+addEventListener('afterprint', () => { if (set) { state = set; set = null; draw(); } });
+$('print').addEventListener('click', () => print());
 // A page left open overnight offers the new day.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && day) $('after').disabled = day >= today(); });
 
