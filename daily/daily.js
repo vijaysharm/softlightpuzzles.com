@@ -172,7 +172,13 @@ function buttons(solved = false) {
   if (solved) $('hint-text').hidden = true;
 }
 function say(text) { $('say').textContent = text; }
-function changed() { saved.set(); draw(); }
+/** After a move by the reader, `before` is how the puzzle looked. Undo and Start again leave it out, so they count nothing. */
+function changed(before) {
+  saved.set();
+  const { solved } = draw();
+  if (before === '{"links":{},"crosses":{}}') window.softlightCount?.(`played-${kind}`);
+  if (before && solved) window.softlightCount?.(`solved-${kind}`);
+}
 const isSolved = () => check(puzzle, drawnLinks()).solved;
 
 // POINTER. Drag to draw or rub out, tap to mark.
@@ -223,7 +229,7 @@ $('grid').addEventListener('pointerup', event => {
       if (link !== null) tapSide(link);
     }
   }
-  if (JSON.stringify(state) !== before) { past.push(before); changed(); }
+  if (JSON.stringify(state) !== before) { past.push(before); changed(before); }
 });
 $('grid').addEventListener('pointercancel', event => {
   if (!stroke || event.pointerId !== stroke.id) return;
@@ -253,7 +259,7 @@ $('grid').addEventListener('keydown', event => {
     // Loops stays put, so the same key can go on to a cross and then nothing.
     if (!event.shiftKey || kind === 'tracks') cursor = next.to;
   }
-  if (JSON.stringify(state) !== before) { past.push(before); changed(); } else draw();
+  if (JSON.stringify(state) !== before) { past.push(before); changed(before); } else draw();
 });
 
 // BUTTONS
